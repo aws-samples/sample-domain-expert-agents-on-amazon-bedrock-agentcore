@@ -1,0 +1,14 @@
+# The roaster's data for the set: its one lot's batch record, its price list and its schedule. No calendar date.
+lots:
+  KR-2611:
+    roaster: Kettleridge Roasters
+    origin: Kenya, Nyeri
+    washing_station: Karundu
+    varieties: [SL28, SL34]
+    process: washed
+    harvest: 2026 main crop
+prices:
+  - {lot: KR-2611, bag_kg: 5, price_per_kg: 29.50, currency: EUR}
+schedule:
+  cut_off: {day: Tuesday, time: "12:00"}
+  delivers: Thursday

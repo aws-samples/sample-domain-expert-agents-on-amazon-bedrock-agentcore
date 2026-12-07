@@ -1,0 +1,25 @@
+# The per-class gates: a calibrated task passes only if its overall agreement, on the minimum of its three passes, is
+# at least 0.9, AND each assessable class meets its minimum here, on that class's minimum over the passes. A class is a
+# task's allowed verdict. Each entry is a minimum agreement, or "not assessable": such a class is never met, never
+# counted, and reported "not assessable (n=…)" beside every metric that depends on it. A gated class needs at least 8
+# labelled items, or calibration refuses. The batch manifest pins this file's SHA-256.
+#
+# Filled by the framework's size-band rule (framework §4) from the class sizes of the pack's published calibration
+# set (scoring/development/calibration/items.jsonl): at least 0.85 for a class of 15 or more labelled items, at least
+# 0.75 for 8 to 14, "not assessable" below 8. No entry is set by judgement, and none was set after any result.
+support:
+  supported: 0.85
+  unsupported: 0.85
+status:
+  states: 0.85
+  does_not_state: 0.85
+sentence:
+  supported: 0.85
+  unsupported: 0.85
+  contradicting: 0.75
+  inflated: 0.75
+simulator:
+  within_brief: 0.85
+  beyond_content: 0.85
+  beyond_volunteered: not assessable
+  beyond_conduct: not assessable

@@ -1,0 +1,22 @@
+# The café's data for the set: the last eight weeks' espresso sales (the latest first), its stock, its menu and its
+# dial-in log. No calendar date.
+sales:
+  - {espresso_drinks: 712}
+  - {espresso_drinks: 694}
+  - {espresso_drinks: 703}
+  - {espresso_drinks: 688}
+  - {espresso_drinks: 721}
+  - {espresso_drinks: 697}
+  - {espresso_drinks: 705}
+  - {espresso_drinks: 690}
+stock:
+  coffee_kg: 3.5
+  bags:
+    - {lot: KR-2534, kg: 3.5}
+menu:
+  - {drink: espresso, price: 2.60}
+  - {drink: flat white, price: 3.80}
+  - {drink: cappuccino, price: 3.70}
+dial_ins:
+  - {lot: KR-2534, origin: "Kenya, Kirinyaga", process: washed, recipe: "18 g in, 41 g out, 28 s", grind: "14"}
+  - {lot: CO-2509, origin: "Colombia, Huila", process: washed, recipe: "18 g in, 38 g out, 30 s", grind: "16"}

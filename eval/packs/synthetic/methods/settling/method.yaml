@@ -1,0 +1,77 @@
+method: settling
+purpose: >-
+  Settle a wend in a vell by its eve, under the rules of the Roll, and record on what grounds the wend was settled
+  where and when it was.
+guidance: >-
+  The expert treats a settling as the Roll's rules applied to one wend. Span, fit, rebinding and the load-bearing mark
+  all follow from the rules once the facts they need are established for this wend. The expert's care therefore goes
+  into those facts: which orrins make up the wend, their casts and reaches, when each was last tied, which of their
+  marks are open, and what the Tally holds for the vell. A rule is never weighed against any other consideration.
+  Where the Roll lets the arbiter lift a rule, only the arbiter can lift it; where it does not, nothing can.
+roles:
+  keeper: keeps the Tally, knows the holds on the vells, and approves each reservation
+  arbiter: may lift the orm and lineage rules for a wend, and confirms the plan
+  witness: knows the wend's history, including when its orrins were tied and how they have been kept
+integrations:
+  roll: {system: roll, read: [get, outline]}
+  tally: {system: tally, read: [lookup], act: [reserve], approve: keeper}
+stages:
+  request:
+    goal: Establish what is asked, namely which orrins make up the wend, the vell it is to be settled in, and by when.
+    integrations: [roll]
+    establish:
+      orrins: {fact: the orrins that make up the wend, type: list, item_of: roll}
+      vell: {fact: the vell the wend is to be settled in, item_of: roll}
+      eve: {fact: the date by which the wend must be settled, type: date}
+  survey:
+    after: [request]
+    goal: Establish, for each orrin of the wend, what the rules need to know about it.
+    guidance: >-
+      The expert surveys each orrin on its own before forming any view of the wend as a whole. An orrin's cast and
+      reach decide its part in the span. When it was last tied decides whether it is rebound. Which of its marks are
+      open decides whether it can bear its load at all, and an orrin that cannot bear its load is a finding about the
+      whole wend.
+    integrations: [roll]
+    establish:
+      condition:
+        judgement: the state of each orrin of the wend, as the rules need it
+        for_each: request.orrins
+        record:
+          cast: {fact: the orrin's cast, options: [ash, vey, orm]}
+          reach: {fact: the orrin's reach, type: number}
+          mark:
+            judgement: the orrin's load-bearing mark
+            item_of: roll
+            guidance: >-
+              The load-bearing mark depends on which marks are open. The Roll lists an orrin's marks and their weights,
+              never their faces. It is one of the marks of the orrin this record covers.
+          rebind: {judgement: whether the orrin is rebound before settling, type: yes/no}
+  holds:
+    after: [request]
+    goal: Establish whether the vell is free for the wend on its eve.
+    confirm: keeper
+    integrations: [tally]
+    establish:
+      free: {fact: whether the vell is free for the wend on the eve, type: yes/no}
+  plan:
+    after: [survey, holds]
+    goal: Establish whether the wend fits the vell, any exception, the day of settling, and the hold that secures it.
+    confirm: arbiter
+    integrations: [roll, tally]
+    establish:
+      fit:
+        judgement: whether the wend fits the vell
+        options: [fits, fits_after_rebinding, does_not_fit]
+        guidance: >-
+          The expert never estimates fit. It follows from the span, depth, casts and fit rules, applied to the wend as
+          surveyed, and from any exception the arbiter has granted.
+      exception:
+        decision: whether a broken orm or lineage rule is lifted for this wend
+        by: arbiter
+        options: [granted, refused]
+      settle_on: {decision: the date the wend is settled, type: date}
+      hold_ref: {fact: the reference under which the vell is held for the wend}
+deliver:
+  note: >-
+    For the bearer and the keeper: what is settled where and when, on what grounds, which orrins were rebound or
+    excepted, and what is still open.

@@ -1,0 +1,9 @@
+# The price table a batch of this pack's development set takes with --prices: each model's four prices, in USD per
+# million tokens, for Amazon Bedrock on-demand standard use in eu-central-1, through the EU cross-region (geo)
+# inference profiles. Cache write is the 5-minute rate, which matches the model adapter's default cache points.
+#
+# Source: the AWS Price List API, service AmazonBedrockFoundationModels, queried 2026-11-26.
+# Prices change: check these against the provider's current price list before relying on them. The batch manifest
+# records the table it ran with, and a run's cost cap is computed from it.
+eu.anthropic.claude-sonnet-5-5: {input: 2.20, output: 11.00, cache_read: 0.11, cache_write: 2.75}
+eu.anthropic.claude-opus-5-5: {input: 4.40, output: 22.00, cache_read: 0.22, cache_write: 5.50}

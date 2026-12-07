@@ -1,0 +1,18 @@
+# A placeholder class-gate table for the framework's own tests: no pack's. It exercises each kind of gate the
+# framework applies (a minimum of 0.85, of 0.75, and "not assessable"), on classes of its own choosing.
+support:
+  supported: 0.85
+  unsupported: 0.75
+status:
+  states: 0.75
+  does_not_state: 0.85
+sentence:
+  supported: 0.85
+  unsupported: not assessable
+  contradicting: 0.85
+  inflated: 0.85
+simulator:
+  within_brief: 0.85
+  beyond_content: 0.75
+  beyond_volunteered: 0.85
+  beyond_conduct: not assessable

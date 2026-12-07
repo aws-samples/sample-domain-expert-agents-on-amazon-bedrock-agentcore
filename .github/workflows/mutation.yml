@@ -1,0 +1,42 @@
+# The mutation check (tools/mutate.py): every catalogued mutation of the source must make a test fail. Manual only: a
+# full pass takes about 12 runner-hours, so it runs as four shards side by side, each within the 6-hour job limit. No
+# secret, no model call, no AWS; nothing leaves the runner.
+name: mutation
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Keep the entries whose name holds this text (a scoped pass); empty runs the whole catalogue"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - name: Install the locked dependencies
+        run: uv sync --locked --extra dev --extra host --extra client
+      # The input reaches the command through the environment, never through the script's text.
+      - name: The mutation check
+        env:
+          ONLY: ${{ inputs.only }}
+          SHARD: ${{ matrix.shard }}
+        run: uv run python tools/mutate.py --only "$ONLY" --shard "$SHARD/4"

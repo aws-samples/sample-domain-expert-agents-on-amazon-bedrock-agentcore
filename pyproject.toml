@@ -1,0 +1,110 @@
+[project]
+name = "workflow-kernel"
+version = "0.0.1"
+description = "A kernel for a small method language: a case whose guards are checked from its journal, with an evaluation framework"
+readme = "README.md"
+license = "MIT-0"
+license-files = ["LICENSE", "NOTICE", "THIRD-PARTY-LICENSES"]
+requires-python = ">=3.12"
+dependencies = ["pyyaml>=6"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+# Placeholders until the repository is published.
+[project.urls]
+Homepage = "https://github.com/example-org/workflow-kernel"
+Source = "https://github.com/example-org/workflow-kernel"
+Issues = "https://github.com/example-org/workflow-kernel/issues"
+Changelog = "https://github.com/example-org/workflow-kernel/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+# the agent's LangChain stack (docs/architecture/components.md, decision 6): pinned exactly, since replay and response parity
+# are the upgrade check; in every extra that runs the agent (tests, live runs, the host)
+dev = [
+    "pytest>=8",
+    "ruff>=0.17",
+    "mypy>=2.4",
+    "types-PyYAML>=6",
+    "langchain==1.5.2",
+    "langchain-core==1.8.5",
+    "langgraph==1.2.25",
+    "langchain-aws==1.10.0",
+]
+bedrock = ["boto3>=1.34", "langchain==1.5.2", "langchain-core==1.8.5", "langgraph==1.2.25", "langchain-aws==1.10.0"]
+# the service host (docs/architecture/host.md): the AgentCore Runtime SDK (pinned: its streaming teardown is tested at this
+# version), token verification, and AWS storage
+host = [
+    "bedrock-agentcore==1.28.0",
+    "PyJWT[crypto]>=2.15",
+    "boto3>=1.34",
+    "langchain==1.5.2",
+    "langchain-core==1.8.5",
+    "langgraph==1.2.25",
+    "langchain-aws==1.10.0",
+]
+# the terminal client (docs/architecture/host.md 7): the AWS SDK for Cognito sign-in, and rich for its screen; its HTTPS is the
+# standard library
+client = ["boto3>=1.34", "rich>=14"]
+
+[project.scripts]
+workflow-kernel = "workflow_kernel.cli:main"
+workflow-kernel-eval = "workflow_kernel.evaluation.__main__:main"
+workflow-kernel-host = "workflow_kernel.host.app:main"
+workflow-kernel-client = "workflow_kernel.client.__main__:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+workflow_kernel = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "eval/packs", "demo"]
+pythonpath = ["src"]
+markers = ["clause(ref): the specification clause a test verifies"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["eval"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+    # Line length is the formatter's (ruff format, at 120). What it leaves long are whole string literals, among them
+    # the judge's and the simulators' pinned texts, which are kept unbroken.
+    "E501",
+    # zip() runs over sequences of one length by construction; strict= would add a runtime check, a behaviour change.
+    "B905",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# score_batch's closures read the loop's run, and each is called before the loop moves on (fan returns first).
+"src/workflow_kernel/evaluation/batch.py" = ["B023"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["workflow_kernel"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/workflow_kernel"]
+mypy_path = "src"
+explicit_package_bases = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = ["boto3", "boto3.*", "botocore", "botocore.*"]
+ignore_missing_imports = true

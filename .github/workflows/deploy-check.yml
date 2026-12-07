@@ -1,0 +1,81 @@
+# The checks a deployment must pass before anything else is claimed (docs/guides/deploy.md, "Verification"), for the
+# ones that need no member's sign-in. Manual only, and only after a deploy or a change to a policy. It deploys and
+# changes nothing.
+#
+# The role it assumes is the maintainers' to create; this repository creates no AWS resource. It is reached through GitHub
+# OIDC (the id-token permission below), its ARN given as the repository variable DEPLOY_CHECK_ROLE_ARN. The role needs:
+# - a trust policy for token.actions.githubusercontent.com, its conditions naming this repository, the main branch
+#   and the deploy-check environment (sub), and sts.amazonaws.com (aud);
+# - bedrock:GetInferenceProfile, bedrock:GetFoundationModel, bedrock:InvokeModelWithResponseStream on the pinned
+#   profile and its models (the preflight), and nothing else.
+# Its session lasts 15 minutes. No secret is stored anywhere.
+#
+# The checks: (a) the Bedrock preflight on the pinned model; (b) an invoke with no token is denied by the runtime
+# (401 or 403), and so is one with a token that does not verify. A pool user's checks (another pool's or client's
+# token denied, an unbound user refused, then a bound member's act, and the stream's checks 5–7) are the operator's,
+# with the client, as docs/guides/deploy.md lists them.
+name: deploy-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "The deployment's region"
+        required: true
+      model:
+        description: "The pinned model or inference profile id"
+        required: true
+      runtime-arn:
+        description: "The AgentCore runtime's ARN"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: deploy-check
+    env:
+      REGION: ${{ inputs.region }}
+      MODEL: ${{ inputs.model }}
+      RUNTIME_ARN: ${{ inputs.runtime-arn }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - name: Install the locked dependencies
+        run: uv sync --locked --extra bedrock
+      - name: (b) an invoke with no token, and one with a token that does not verify, is denied by the runtime
+        run: |
+          set -euo pipefail
+          [[ "$REGION" =~ ^[a-z]{2}(-[a-z]+)+-[0-9]$ ]] || { echo "not a region: $REGION"; exit 1; }
+          [[ "$RUNTIME_ARN" =~ ^arn:aws[a-z-]*:bedrock-agentcore:${REGION}:[0-9]{12}:runtime/[A-Za-z0-9_-]+$ ]] \
+            || { echo "not a runtime ARN in $REGION"; exit 1; }
+          escaped=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$RUNTIME_ARN")
+          url="https://bedrock-agentcore.${REGION}.amazonaws.com/runtimes/${escaped}/invocations?qualifier=DEFAULT"
+          session="s-$(openssl rand -hex 32)"
+          body='{"act": "read", "case": "case-00000000-0000-4000-8000-000000000000"}'
+          for label in "no token" "a token that does not verify"; do
+            headers=(-H "Content-Type: application/json" -H "X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: $session")
+            [[ "$label" == "no token" ]] || headers+=(-H "Authorization: Bearer not-a-token")
+            status=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$url" "${headers[@]}" --data "$body")
+            echo "an invoke with $label: HTTP $status"
+            [[ "$status" == 401 || "$status" == 403 ]] || { echo "expected 401 or 403, not $status"; exit 1; }
+          done
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.DEPLOY_CHECK_ROLE_ARN }}
+          role-session-name: workflow-kernel-deploy-check
+          role-duration-seconds: 900
+          aws-region: ${{ inputs.region }}
+      - name: (a) the Bedrock preflight
+        run: uv run python tools/preflight.py --model "$MODEL" --region "$REGION"

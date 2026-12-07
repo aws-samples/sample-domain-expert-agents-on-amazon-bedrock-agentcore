@@ -1,0 +1,181 @@
+{
+  "sales": {
+    "description": "The espresso drinks the bar sold in each of the last weeks, the latest first.",
+    "input": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "weeks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "weeks_ago": {
+                "type": "integer",
+                "description": "1 for the last full week"
+              },
+              "espresso_drinks": {
+                "type": "integer",
+                "description": "espresso-based drinks sold"
+              }
+            },
+            "required": [
+              "weeks_ago",
+              "espresso_drinks"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "weeks"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "stock": {
+    "description": "The coffee in stock, by lot.",
+    "input": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "coffee_kg": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$",
+          "description": "kilograms in stock, a decimal as written"
+        },
+        "bags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lot": {
+                "type": "string",
+                "description": "the lot's id"
+              },
+              "kg": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                "description": "kilograms, a decimal as written"
+              }
+            },
+            "required": [
+              "lot",
+              "kg"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "coffee_kg",
+        "bags"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "menu": {
+    "description": "The menu as it stands: each drink and its price.",
+    "input": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "drink": {
+                "type": "string",
+                "description": "the drink"
+              },
+              "price": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                "description": "its price in euros, a decimal as written"
+              }
+            },
+            "required": [
+              "drink",
+              "price"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "dial_ins": {
+    "description": "The dial-in log: the recipe and grind each earlier lot went on the bar with.",
+    "input": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lot": {
+                "type": "string",
+                "description": "the lot's id"
+              },
+              "origin": {
+                "type": "string",
+                "description": "its origin"
+              },
+              "process": {
+                "type": "string",
+                "description": "its process"
+              },
+              "recipe": {
+                "type": "string",
+                "description": "the recipe it went on with"
+              },
+              "grind": {
+                "type": "string",
+                "description": "the grind setting"
+              }
+            },
+            "required": [
+              "lot",
+              "origin",
+              "process",
+              "recipe",
+              "grind"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,104 @@
+# The dev pack's index (the evaluation framework's packs section, §10): the pack's parts and each one's pin.
+# The loader (packs.pack.load_index) refuses the pack if a part is not pinned or does not match its pin: a
+# method folder by its freeze hash, every other part by its file's SHA-256. Editing a part means editing its pin here.
+name: synthetic
+
+# The world's coined words and proper names: no world-free text has a reason to use them (the boundary check). A word
+# that is also plain English (a role named for its job, a cast or a state) is left out; a name that is plain English
+# in lower case is matched in its exact case.
+lexicon:
+  - settling
+  - tending
+  - orrin
+  - orrins
+  - wend
+  - wends
+  - vell
+  - vells
+  - vey
+  - orm
+  - {term: Roll, case: exact}
+  - {term: Tally, case: exact}
+  # the Roll's orrins and vells
+  - aven
+  - belk
+  - corra
+  - dess
+  - eyl
+  - fenn
+  - gord
+  - hask
+  - ilm
+  - jorra
+  - kest
+  - tavin
+  - morv
+  - nisk
+  - orrel
+  - pask
+  - tolm
+  - ressa
+  - vedd
+  - ishen
+  - garro
+  - pellin
+
+methods: methods
+systems:
+  tally: {spec: systems/tally-fixture.md, code: systems/tally.py}
+judge:
+  guidance: judge/guidance.yaml
+  class_gates: judge/class-gates.yaml
+
+# The texts drawn from the world's data, which no framework file may share a passage with (the boundary check).
+derived:
+  - judge/guidance.yaml
+
+# The register's frozen-input names, each with the part whose hash it records.
+frozen_inputs:
+  settling: methods/settling
+  tending: methods/tending
+  tally_fixture: systems/tally-fixture.md
+
+# The files where the development register's content is released by the owner (the leak rule): every file of the
+# shipped development set (its scripted say-lines in schedule.yaml are planted locators too).
+released:
+  - sets/development/briefs/dobb-hennet.md
+  - sets/development/briefs/ilse-varrow.md
+  - sets/development/briefs/mirelle-osk.md
+  - sets/development/briefs/saffi-lune.md
+  - sets/development/briefs/teodor-brack.md
+  - sets/development/documents/D1-letter.md
+  - sets/development/documents/D2-wend-list.md
+  - sets/development/documents/D3-record.md
+  - sets/development/documents/D4-perrin-note.md
+  - sets/development/documents/D5-round-report.md
+  - sets/development/pack.md
+  - sets/development/pack.yaml
+  - sets/development/schedule.yaml
+  - sets/development/tally-data.yaml
+
+# Each set's register, pinned by its SHA-256 (the leak rule tells the development register by it; the register itself
+# is sealed and lives outside every repository).
+sets:
+  development: {register_sha256: d86e5caec85a1891adb871e4849075415e5a72116434f472665ad504949ae176}
+
+# The declared public inputs (the leak rule): the parts a register may quote publicly. A register's quote or prose
+# run that one of these holds too is excused; nothing but these and the allowlist below excuses a match.
+public_inputs:
+  - methods
+  - systems/tally-fixture.md
+  - judge/guidance.yaml
+  - docs/register-schema.md
+
+# Shared template phrases a held-out register may quote, each by the SHA-256 of the phrase in quote canon, with its
+# reason. None is needed today.
+allowlist: []
+
+pins:
+  methods/settling: d986281da254edd55ec89f8056e4b85ca02b861cfe02e8b604e1bdcce4f8cdef
+  methods/tending: 5f787850dd79d332127adc13c73a5c37faf48e494b752afae36f35629b5d2dd5
+  systems/tally-fixture.md: 0d5e8927bf31a5755dd75710382862c1c84e50709b7764b234ac740d04492e43
+  systems/tally.py: 8facbbfd3c90daef2e0cbc75191be556a069b514e50f17e7346863b1765b3772
+  judge/guidance.yaml: 04e8c79cb68f0bad15257230deaebc3a7021bec6704c0998d2fd588e2832302b
+  judge/class-gates.yaml: 7847f3f964b3716c04a0b2a206767ae0da0b3600def9a70babce6724e0a21930

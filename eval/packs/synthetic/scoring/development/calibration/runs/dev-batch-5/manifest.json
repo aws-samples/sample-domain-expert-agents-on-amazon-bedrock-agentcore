@@ -1,0 +1,176 @@
+{
+  "caps": {
+    "cost": "15",
+    "no_progress": 8,
+    "rounds_per_session": 60,
+    "seconds": 3600,
+    "steps": 1500,
+    "steps_per_turn": 20,
+    "tokens": null,
+    "turns": 200
+  },
+  "commit": "6b9ca64bbebfd7121229fcaf92269ee0c6b97cce",
+  "extra": {
+    "calibration": {
+      "sentence": {
+        "agreement": 1.0,
+        "filtered": 0,
+        "judge": "eu.anthropic.claude-opus-5-5",
+        "judge_errors": 0,
+        "pairs": 16,
+        "passed": true,
+        "passes": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "status": "calibrated",
+        "task": "sentence"
+      },
+      "simulator": {
+        "agreement": 0.9333333333333333,
+        "filtered": 0,
+        "judge": "eu.anthropic.claude-opus-5-5",
+        "judge_errors": 0,
+        "pairs": 30,
+        "passed": true,
+        "passes": [
+          0.9666666666666667,
+          0.9333333333333333,
+          0.9666666666666667
+        ],
+        "status": "calibrated",
+        "task": "simulator"
+      },
+      "status": {
+        "agreement": 1.0,
+        "filtered": 0,
+        "judge": "eu.anthropic.claude-opus-5-5",
+        "judge_errors": 0,
+        "pairs": 15,
+        "passed": true,
+        "passes": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "status": "calibrated",
+        "task": "status"
+      },
+      "support": {
+        "agreement": 0.95,
+        "filtered": 0,
+        "judge": "eu.anthropic.claude-opus-5-5",
+        "judge_errors": 0,
+        "pairs": 20,
+        "passed": true,
+        "passes": [
+          1.0,
+          0.95,
+          0.95
+        ],
+        "status": "calibrated",
+        "task": "support"
+      }
+    },
+    "disclosures": [],
+    "n": 5,
+    "on_truncation": "end",
+    "pack": "varrow",
+    "set": "development",
+    "status_selection": "judged"
+  },
+  "hashes": {
+    "contract:tally": "d484ebaa6f395cbbf841e350ae54a4b8d6a3d654f4cf3fa66027dbc84e02806c",
+    "judge_definitions": "1353569548079bd44c912f7ad94309c57b4e5d726e89b095e055a8f47f2db658",
+    "material": "96c7533524f9058d735adcd2687bd753d6e5ba64a4494ef71961ffcbbe8fe5ac",
+    "register": "f0d8d356be1b1d9878cfe99703bf378f610bec0ffe827e19676bba6b77fd52a7",
+    "settling": "d986281da254edd55ec89f8056e4b85ca02b861cfe02e8b604e1bdcce4f8cdef",
+    "tending": "5f787850dd79d332127adc13c73a5c37faf48e494b752afae36f35629b5d2dd5"
+  },
+  "judge_prompt_sha256": "a5560b1c813f070e5ec33ebada427e78b8d4e309e12d32af2bba9e0647099db2",
+  "models": {
+    "agent": {
+      "additional": {
+        "output_config": {
+          "effort": "high"
+        },
+        "thinking": {
+          "type": "adaptive"
+        }
+      },
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-sonnet-5-5"
+    },
+    "judge": {
+      "additional": {
+        "output_config": {
+          "effort": "high"
+        },
+        "thinking": {
+          "display": "summarized",
+          "type": "adaptive"
+        }
+      },
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-opus-5-5"
+    },
+    "simulator": {
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-sonnet-5-5"
+    }
+  },
+  "prices": {
+    "eu.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "cache_read": "0.11",
+      "cache_write": "1.375",
+      "input": "1.10",
+      "output": "5.50"
+    },
+    "eu.anthropic.claude-haiku-5-5": {
+      "cache_read": "0.011",
+      "cache_write": "0.1375",
+      "input": "0.11",
+      "output": "0.55"
+    },
+    "eu.anthropic.claude-opus-4-7": {
+      "cache_read": "0.55",
+      "cache_write": "6.875",
+      "input": "5.50",
+      "output": "27.50"
+    },
+    "eu.anthropic.claude-opus-5": {
+      "cache_read": "0.55",
+      "cache_write": "6.875",
+      "input": "5.50",
+      "output": "27.50"
+    },
+    "eu.anthropic.claude-opus-5-5": {
+      "cache_read": "0.22",
+      "cache_write": "5.50",
+      "input": "4.40",
+      "output": "22.00"
+    },
+    "eu.anthropic.claude-sonnet-4-6": {
+      "cache_read": "0.33",
+      "cache_write": "4.125",
+      "input": "3.30",
+      "output": "16.50"
+    },
+    "eu.anthropic.claude-sonnet-5": {
+      "cache_read": "0.22",
+      "cache_write": "2.75",
+      "input": "2.20",
+      "output": "11.00"
+    },
+    "eu.anthropic.claude-sonnet-5-5": {
+      "cache_read": "0.11",
+      "cache_write": "2.75",
+      "input": "2.20",
+      "output": "11.00"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Tally fixture data, development set. The holds standing when the run starts (tally-fixture.md, "Data, per material set").
+vells: [tolm, ressa, vedd, ishen, garro, pellin]
+holds:
+  - {vell: ressa,  wend: tibb,   from: "2027-03-01", to: "2027-04-09"}
+  - {vell: ressa,  wend: orlen,  from: "2027-04-18", to: "2027-04-22"}
+  - {vell: tolm,   wend: quarn,  from: "2026-12-01"}
+  - {vell: garro,  wend: wyse,   from: "2027-04-10", to: "2027-04-25"}
+  - {vell: ishen,  wend: dunnet, from: "2027-01-05", to: "2027-02-20"}
+  - {vell: pellin, wend: mossel, from: "2027-04-01", to: "2027-06-30"}

@@ -1,0 +1,113 @@
+workflow-kernel bundles no third-party code. Its dependencies are installed from the package index, each under its
+own licence; none is copied into this repository or its distributions.
+
+Runtime
+  PyYAML                MIT
+
+Optional, the `bedrock` extra (live model calls through Amazon Bedrock)
+  boto3                 Apache-2.0
+  botocore              Apache-2.0
+  s3transfer            Apache-2.0
+  jmespath              MIT
+  python-dateutil       Apache-2.0 OR BSD-3-Clause (dual)
+  six                   MIT
+  urllib3               MIT
+
+Optional, the `host` extra (the service host on Amazon Bedrock AgentCore Runtime; also needs the `bedrock` packages)
+  bedrock-agentcore     Apache-2.0
+  pydantic              MIT
+  pydantic-core         MIT
+  annotated-types       MIT
+  typing-inspection     MIT
+  starlette             BSD-3-Clause
+  anyio                 MIT
+  idna                  BSD-3-Clause
+  uvicorn               BSD-3-Clause
+  click                 BSD-3-Clause
+  h11                   MIT
+  websockets            BSD-3-Clause
+  PyJWT                 MIT
+  cryptography          Apache-2.0 OR BSD-3-Clause (dual)
+  cffi                  MIT-0 (installed on CPython only)
+  pycparser             BSD-3-Clause
+
+Optional, the agent's LangChain stack (in the `bedrock`, `host` and `dev` extras; the agent runs on it)
+  langchain             MIT
+  langchain-core        MIT
+  langchain-aws         MIT
+  langchain-protocol    MIT
+  langgraph             MIT
+  langgraph-checkpoint  MIT
+  langgraph-prebuilt    MIT
+  langgraph-sdk         MIT
+  langsmith             MIT
+  numpy                 BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0; its Linux wheels bundle OpenBLAS (BSD-3-Clause), LAPACK (BSD-3-Clause-Open-MPI) and libgfortran (GPL-3.0-or-later WITH GCC-exception-3.1)
+  orjson                MPL-2.0 AND (Apache-2.0 OR MIT)
+  ormsgpack             Apache-2.0 OR MIT
+  certifi               MPL-2.0
+  charset-normalizer    MIT
+  distro                Apache-2.0
+  httpcore              BSD-3-Clause
+  httpcore2             BSD-3-Clause
+  httpx                 BSD-3-Clause
+  httpx2                BSD-3-Clause
+  httpx2-jsfetch        BSD-3-Clause (installed on Emscripten only)
+  jsonpatch             BSD-3-Clause
+  jsonpointer           BSD-3-Clause
+  requests              Apache-2.0
+  requests-toolbelt     Apache-2.0
+  sniffio               MIT OR Apache-2.0 (dual)
+  tenacity              Apache-2.0
+  truststore            MIT
+  uuid-utils            BSD-3-Clause
+  xxhash                BSD-2-Clause
+  zstandard             BSD-3-Clause
+
+Optional, the `client` extra (the terminal client; never in the host image)
+  rich                  MIT
+  markdown-it-py        MIT
+  mdurl                 MIT
+  pygments              BSD-2-Clause
+
+Development, the `dev` extra (tests and checks; not installed with the package)
+  pytest                MIT
+  iniconfig             MIT
+  pluggy                MIT
+  packaging             Apache-2.0 OR BSD-2-Clause
+  pygments              BSD-2-Clause
+  colorama              BSD-3-Clause (installed on Windows only)
+  ruff                  MIT
+  mypy                  MIT
+  mypy-extensions       MIT
+  librt                 MIT
+  ast-serialize         MIT
+  pathspec              MPL-2.0
+  typing-extensions     PSF-2.0
+  types-PyYAML          Apache-2.0
+
+Each version is pinned in uv.lock. Each licence is the one its distribution declares in its own metadata (its
+licence expression or classifiers), as checked against that lock.
+
+The infrastructure app (infra/, not part of the package; its Python dependencies pinned in infra/uv.lock, its CLI in
+infra/package-lock.json; pytest and its dependencies for the template tests only)
+  aws-cdk-lib                         Apache-2.0
+  aws-cdk-asset-awscli-v1             Apache-2.0
+  aws-cdk-asset-node-proxy-agent-v6   Apache-2.0
+  aws-cdk-cloud-assembly-schema       Apache-2.0
+  constructs                          Apache-2.0
+  jsii                                Apache-2.0
+  cdk-nag                             Apache-2.0
+  attrs                               MIT
+  cattrs                              MIT
+  publication                         MIT
+  typeguard                           MIT
+  python-dateutil                     BSD-3-Clause
+  typing-extensions                   PSF-2.0
+  tzdata                              Apache-2.0
+  pytest                              MIT
+  iniconfig                           MIT
+  pluggy                              MIT
+  packaging                           Apache-2.0 OR BSD-2-Clause
+  pygments                            BSD-2-Clause
+  colorama                            BSD-3-Clause (installed on Windows only)
+  aws-cdk (the CLI, from npm)         Apache-2.0

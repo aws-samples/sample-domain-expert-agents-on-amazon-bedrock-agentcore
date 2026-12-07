@@ -1,0 +1,82 @@
+# Every check that costs nothing, on each push and pull request; the costly ones (mutation.yml, deploy-check.yml,
+# evaluation.yml) run by hand alone. No secret, no model call, and no network
+# beyond installing the toolchain and the locked dependencies.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - name: Install the locked dependencies
+        run: uv sync --locked --extra dev --extra host --extra client
+      - name: Lint
+        run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Types
+        run: uv run mypy
+      - name: Import contract
+        run: uv run python tools/check_imports.py
+      # The scrub check reads the shipped folders alone (tools/check_scrub.py, SHIPPED).
+      - name: Scrub
+        run: uv run python tools/check_scrub.py
+      - name: Docs
+        run: uv run python tools/check_docs.py
+      - name: Boundary
+        run: uv run python tools/check_boundary.py
+      # The leak check's smoke form. The real check runs at export time, against the sealed registers, which never
+      # reach CI. Here it runs over the whole tree against a placeholder register (check_leaks.placeholder): its
+      # phrases, trap id and target are drawn at random, so no file holds them and none comes from a real register.
+      # Unpinned, it is a held-out register, so rules (a) and (b) run end to end; 0 findings is the expected answer.
+      # With no register at all the check fails closed (exit 2), so this step cannot pass by checking nothing.
+      - name: Leak check (smoke)
+        run: |
+          mkdir -p "$RUNNER_TEMP/registers"
+          uv run python -c 'import sys; sys.path.insert(0, "tools"); import check_leaks; print(check_leaks.placeholder())' \
+            > "$RUNNER_TEMP/registers/placeholder.yaml"
+          uv run python tools/check_leaks.py --registers "$RUNNER_TEMP/registers"
+      - name: Tests
+        run: uv run pytest -rf  # every failing test named in the log
+
+  # The infrastructure app synthesized with cdk-nag's AWS Solutions checks; no AWS credentials exist in this job, and
+  # synth.sh reaches no account. Nothing is deployed.
+  infra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - name: Install the locked dependencies and the pinned CDK CLI
+        run: uv sync --locked && npm ci --ignore-scripts --no-audit --no-fund
+      - name: Synthesize with cdk-nag
+        run: ./synth.sh
+      - name: The template tests
+        run: uv run pytest -q tests

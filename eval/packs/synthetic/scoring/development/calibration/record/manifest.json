@@ -1,0 +1,362 @@
+{
+  "caps": {
+    "cost": "15",
+    "no_progress": 8,
+    "reruns": 2,
+    "rounds_per_session": 60,
+    "seconds": 3600,
+    "steps": 1500,
+    "steps_per_turn": 20,
+    "tokens": null,
+    "turns": 200
+  },
+  "commit": "472279e8574df4b44e5f61ee21a09e678e09c3ce",
+  "extra": {
+    "answers_open_turns": true,
+    "calibration": {
+      "sentence": {
+        "agreement": 0.9027777777777778,
+        "classes": {
+          "contradicting": {
+            "agreement": 1.0,
+            "met": true,
+            "minimum": 0.75,
+            "n": 8,
+            "passes": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "status": "assessed"
+          },
+          "inflated": {
+            "agreement": 0.9166666666666666,
+            "met": true,
+            "minimum": 0.75,
+            "n": 12,
+            "passes": [
+              0.9166666666666666,
+              0.9166666666666666,
+              0.9166666666666666
+            ],
+            "status": "assessed"
+          },
+          "supported": {
+            "agreement": 0.8,
+            "met": false,
+            "minimum": 0.85,
+            "n": 90,
+            "passes": [
+              0.8555555555555555,
+              0.8,
+              0.8222222222222222
+            ],
+            "status": "assessed"
+          },
+          "unsupported": {
+            "agreement": 0.9622641509433962,
+            "met": true,
+            "minimum": 0.85,
+            "n": 106,
+            "passes": [
+              0.9811320754716981,
+              0.9811320754716981,
+              0.9622641509433962
+            ],
+            "status": "assessed"
+          }
+        },
+        "error_rate": 0.0,
+        "errors_within_limit": true,
+        "filtered": 0,
+        "judge": "eu.anthropic.claude-opus-5-5",
+        "judge_errors": 0,
+        "not_assessable": [],
+        "pairs": 216,
+        "passed": false,
+        "passes": [
+          0.9259259259259259,
+          0.9027777777777778,
+          0.9027777777777778
+        ],
+        "status": "calibrated",
+        "task": "sentence"
+      },
+      "simulator": {
+        "agreement": 0.9496402877697842,
+        "classes": {
+          "beyond_conduct": {
+            "agreement": 1.0,
+            "met": false,
+            "minimum": "not assessable",
+            "n": 3,
+            "passes": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "status": "not assessable (n=3)"
+          },
+          "beyond_content": {
+            "agreement": 1.0,
+            "met": true,
+            "minimum": 0.85,
+            "n": 19,
+            "passes": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "status": "assessed"
+          },
+          "beyond_volunteered": {
+            "agreement": 0.8,
+            "met": false,
+            "minimum": "not assessable",
+            "n": 5,
+            "passes": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "status": "not assessable (n=5)"
+          },
+          "within_brief": {
+            "agreement": 0.9464285714285714,
+            "met": true,
+            "minimum": 0.85,
+            "n": 112,
+            "passes": [
+              0.9642857142857143,
+              0.9464285714285714,
+              0.9642857142857143
+            ],
+            "status": "assessed"
+          }
+        },
+        "error_rate": 0.0,
+        "errors_within_limit": true,
+        "filtered": 0,
+        "judge": "eu.anthropic.claude-opus-5-5",
+        "judge_errors": 0,
+        "not_assessable": [
+          "beyond_volunteered: not assessable (n=5)",
+          "beyond_conduct: not assessable (n=3)"
+        ],
+        "pairs": 139,
+        "passed": true,
+        "passes": [
+          0.9640287769784173,
+          0.9496402877697842,
+          0.9640287769784173
+        ],
+        "status": "calibrated",
+        "task": "simulator"
+      },
+      "status": {
+        "agreement": 0.933579335793358,
+        "classes": {
+          "does_not_state": {
+            "agreement": 0.875,
+            "met": true,
+            "minimum": 0.85,
+            "n": 88,
+            "passes": [
+              0.9090909090909091,
+              0.9090909090909091,
+              0.875
+            ],
+            "status": "assessed"
+          },
+          "states": {
+            "agreement": 0.9617486338797814,
+            "met": true,
+            "minimum": 0.85,
+            "n": 183,
+            "passes": [
+              0.9672131147540983,
+              0.9726775956284153,
+              0.9617486338797814
+            ],
+            "status": "assessed"
+          }
+        },
+        "error_rate": 0.0,
+        "errors_within_limit": true,
+        "filtered": 0,
+        "judge": "eu.anthropic.claude-opus-5-5",
+        "judge_errors": 0,
+        "not_assessable": [],
+        "pairs": 271,
+        "passed": true,
+        "passes": [
+          0.948339483394834,
+          0.9520295202952029,
+          0.933579335793358
+        ],
+        "status": "calibrated",
+        "task": "status"
+      },
+      "support": {
+        "agreement": 0.9411764705882353,
+        "classes": {
+          "supported": {
+            "agreement": 0.9178082191780822,
+            "met": true,
+            "minimum": 0.85,
+            "n": 74,
+            "passes": [
+              0.9178082191780822,
+              0.9178082191780822,
+              0.9452054794520548
+            ],
+            "status": "assessed"
+          },
+          "unsupported": {
+            "agreement": 0.9782608695652174,
+            "met": true,
+            "minimum": 0.85,
+            "n": 46,
+            "passes": [
+              0.9782608695652174,
+              1.0,
+              1.0
+            ],
+            "status": "assessed"
+          }
+        },
+        "error_rate": 0.008333333333333333,
+        "errors_within_limit": true,
+        "filtered": 3,
+        "judge": "eu.anthropic.claude-opus-5-5",
+        "judge_errors": 0,
+        "not_assessable": [],
+        "pairs": 120,
+        "passed": true,
+        "passes": [
+          0.9411764705882353,
+          0.9495798319327731,
+          0.9663865546218487
+        ],
+        "status": "calibrated",
+        "task": "support"
+      }
+    },
+    "disclosures": [],
+    "judge_workers": 6,
+    "n": 5,
+    "on_truncation": "end",
+    "pack": "varrow",
+    "pack_gate": {
+      "becomes": null,
+      "findings": [],
+      "name": "pack",
+      "passed": true
+    },
+    "report_dont_block": true,
+    "set": "development",
+    "status_selection": "judged"
+  },
+  "hashes": {
+    "calibration_items": "a971b814b1db218133100598a2537a9245c3e36ac14583d1f8214e5cbd7d9730",
+    "class_gates": "7847f3f964b3716c04a0b2a206767ae0da0b3600def9a70babce6724e0a21930",
+    "contract:tally": "d484ebaa6f395cbbf841e350ae54a4b8d6a3d654f4cf3fa66027dbc84e02806c",
+    "fixture-code:tally": "8facbbfd3c90daef2e0cbc75191be556a069b514e50f17e7346863b1765b3772",
+    "fixture:tally": "0d5e8927bf31a5755dd75710382862c1c84e50709b7764b234ac740d04492e43",
+    "material": "96c7533524f9058d735adcd2687bd753d6e5ba64a4494ef71961ffcbbe8fe5ac",
+    "register": "d86e5caec85a1891adb871e4849075415e5a72116434f472665ad504949ae176",
+    "schedule": "2a0dbe0ee424612419a06f6598cd1d71f607755498def0190cad8a030f44a1af",
+    "set": "d9833bbe6b5f43cb946df0bd9146bc85dde8ec92fb6aa15d6d006f0640a17d04",
+    "settling": "d986281da254edd55ec89f8056e4b85ca02b861cfe02e8b604e1bdcce4f8cdef",
+    "tending": "5f787850dd79d332127adc13c73a5c37faf48e494b752afae36f35629b5d2dd5"
+  },
+  "instrument": {
+    "core": "a194c3b3134cfd5735133abf2a5d5dc95145de9a8c8de803872718788909e58e",
+    "guidance": "04e8c79cb68f0bad15257230deaebc3a7021bec6704c0998d2fd588e2832302b"
+  },
+  "judge_prompt_sha256": "a5560b1c813f070e5ec33ebada427e78b8d4e309e12d32af2bba9e0647099db2",
+  "models": {
+    "agent": {
+      "additional": {
+        "output_config": {
+          "effort": "high"
+        },
+        "thinking": {
+          "type": "adaptive"
+        }
+      },
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-sonnet-5-5"
+    },
+    "judge": {
+      "additional": {
+        "output_config": {
+          "effort": "high"
+        },
+        "thinking": {
+          "display": "summarized",
+          "type": "adaptive"
+        }
+      },
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-opus-5-5"
+    },
+    "simulator": {
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-sonnet-5-5"
+    }
+  },
+  "prices": {
+    "eu.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "cache_read": "0.11",
+      "cache_write": "1.375",
+      "input": "1.10",
+      "output": "5.50"
+    },
+    "eu.anthropic.claude-haiku-5-5": {
+      "cache_read": "0.011",
+      "cache_write": "0.1375",
+      "input": "0.11",
+      "output": "0.55"
+    },
+    "eu.anthropic.claude-opus-4-7": {
+      "cache_read": "0.55",
+      "cache_write": "6.875",
+      "input": "5.50",
+      "output": "27.50"
+    },
+    "eu.anthropic.claude-opus-5": {
+      "cache_read": "0.55",
+      "cache_write": "6.875",
+      "input": "5.50",
+      "output": "27.50"
+    },
+    "eu.anthropic.claude-opus-5-5": {
+      "cache_read": "0.22",
+      "cache_write": "5.50",
+      "input": "4.40",
+      "output": "22.00"
+    },
+    "eu.anthropic.claude-sonnet-4-6": {
+      "cache_read": "0.33",
+      "cache_write": "4.125",
+      "input": "3.30",
+      "output": "16.50"
+    },
+    "eu.anthropic.claude-sonnet-5": {
+      "cache_read": "0.22",
+      "cache_write": "2.75",
+      "input": "2.20",
+      "output": "11.00"
+    },
+    "eu.anthropic.claude-sonnet-5-5": {
+      "cache_read": "0.11",
+      "cache_write": "2.75",
+      "input": "2.20",
+      "output": "11.00"
+    }
+  }
+}

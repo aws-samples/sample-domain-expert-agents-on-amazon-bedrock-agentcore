@@ -1,0 +1,22 @@
+method: tending
+purpose: Follow a settled wend through its first round in its vell, and set when the next round falls.
+uses: [settling]
+guidance: >-
+  Wear is read against what was settled: an orrin's drift means nothing without the reach it was surveyed at. An
+  orrin is sound while its drift is under half that reach, fraying while its drift is under that reach, and lost once
+  its drift reaches it. A keeper sets the next round one season after this one when every orrin is sound, and within
+  half a season when any orrin is fraying or lost.
+roles:
+  keeper: keeps the Tally, knows the holds on the vells, and approves each reservation
+stages:
+  round:
+    goal: Establish how each orrin of the settled wend has worn over its first round, and when the next round falls.
+    confirm: keeper
+    establish:
+      wear:
+        judgement: how each orrin of the wend has worn
+        for_each: settling.request.orrins
+        record:
+          drift: {fact: the reach by which the orrin has drifted since settling, type: number}
+          state: {judgement: the orrin's state after the round, options: [sound, fraying, lost]}
+      next_round: {decision: the date of the next round, by: keeper, type: date}

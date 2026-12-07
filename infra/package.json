@@ -1,0 +1,9 @@
+{
+  "name": "workflow-kernel-infra-cli",
+  "private": true,
+  "description": "The pinned AWS CDK CLI for the infrastructure app",
+  "license": "MIT-0",
+  "devDependencies": {
+    "aws-cdk": "2.1149.0"
+  }
+}

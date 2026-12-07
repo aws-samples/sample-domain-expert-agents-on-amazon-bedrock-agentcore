@@ -1,0 +1,25 @@
+# Only what the Dockerfile copies is needed; everything else stays out of the build context.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!NOTICE
+!THIRD-PARTY-LICENSES
+!src/
+!demo/index.yaml
+!demo/methods/new_beans/
+!demo/systems/roaster-fixture.md
+!demo/systems/roaster.py
+!demo/systems/cafe-fixture.md
+!demo/systems/cafe.py
+!demo/sets/new-beans/pack.yaml
+!demo/sets/new-beans/schedule.yaml
+!demo/sets/new-beans/roaster-data.yaml
+!demo/sets/new-beans/cafe-data.yaml
+!demo/sets/new-beans/briefs/
+!demo/sets/new-beans/documents/
+!demo/sets/roaster-contract.json
+!demo/sets/cafe-contract.json
+**/__pycache__
+**/*.egg-info

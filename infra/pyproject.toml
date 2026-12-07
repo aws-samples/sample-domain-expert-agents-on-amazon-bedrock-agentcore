@@ -1,0 +1,15 @@
+# The infrastructure app (docs/architecture/host.md, 4): its own project and lock, apart from the package's.
+[project]
+name = "workflow-kernel-infra"
+version = "0.0.1"
+description = "The AWS CDK app that defines the workflow-kernel service host's resources"
+license = "MIT-0"
+requires-python = ">=3.12"
+dependencies = ["aws-cdk-lib==2.278.0", "constructs>=10.4,<11", "cdk-nag==3.1.0"]
+
+[dependency-groups]
+# the template tests (infra/tests), run in CI beside the synth
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false

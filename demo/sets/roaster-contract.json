@@ -1,0 +1,235 @@
+{
+  "batch": {
+    "description": "The batch record of one of the roaster's lots: who roasted it, where it comes from, its varieties, process and harvest.",
+    "input": {
+      "type": "object",
+      "properties": {
+        "lot": {
+          "type": "string",
+          "description": "the lot's id, as on its bag"
+        }
+      },
+      "required": [
+        "lot"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "lot": {
+          "type": "string",
+          "description": "the lot's id"
+        },
+        "roaster": {
+          "type": "string",
+          "description": "the roaster"
+        },
+        "origin": {
+          "type": "string",
+          "description": "country and region"
+        },
+        "washing_station": {
+          "type": "string",
+          "description": "the washing station"
+        },
+        "varieties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "process": {
+          "type": "string",
+          "description": "the process"
+        },
+        "harvest": {
+          "type": "string",
+          "description": "the harvest"
+        }
+      },
+      "required": [
+        "lot",
+        "roaster",
+        "origin",
+        "varieties",
+        "process",
+        "harvest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "prices": {
+    "description": "The roaster's price list: each lot's bag size and price per kilogram.",
+    "input": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lot": {
+                "type": "string",
+                "description": "the lot's id"
+              },
+              "bag_kg": {
+                "type": "number",
+                "description": "kilograms per bag"
+              },
+              "price_per_kg": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$",
+                "description": "the price per kilogram, a decimal as written"
+              },
+              "currency": {
+                "type": "string",
+                "description": "the currency"
+              }
+            },
+            "required": [
+              "lot",
+              "bag_kg",
+              "price_per_kg",
+              "currency"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "schedule": {
+    "description": "When an order must be in, and when it is delivered: weekdays, the roaster's local time.",
+    "input": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "cut_off": {
+          "type": "object",
+          "properties": {
+            "day": {
+              "type": "string",
+              "description": "the weekday"
+            },
+            "time": {
+              "type": "string",
+              "description": "HH:MM"
+            }
+          },
+          "required": [
+            "day",
+            "time"
+          ],
+          "additionalProperties": false
+        },
+        "delivers": {
+          "type": "string",
+          "description": "the weekday orders are delivered"
+        }
+      },
+      "required": [
+        "cut_off",
+        "delivers"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "order": {
+    "description": "Place an order for bags of a lot, for delivery on a date. An order is held until the café owner approves it.",
+    "input": {
+      "type": "object",
+      "properties": {
+        "lot": {
+          "type": "string",
+          "description": "the lot's id"
+        },
+        "bags": {
+          "type": "integer",
+          "description": "the number of bags, 1 to 20",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "delivery": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "lot",
+        "bags",
+        "delivery"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "order_ref": {
+          "type": "string",
+          "description": "the roaster's reference for the order"
+        },
+        "lot": {
+          "type": "string",
+          "description": "the lot's id"
+        },
+        "bags": {
+          "type": "integer",
+          "description": "bags ordered"
+        },
+        "kg": {
+          "type": "number",
+          "description": "kilograms ordered"
+        },
+        "price_per_kg": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$",
+          "description": "the price per kilogram, a decimal as written"
+        },
+        "total": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$",
+          "description": "the order's total, a decimal as written"
+        },
+        "currency": {
+          "type": "string",
+          "description": "the currency"
+        },
+        "delivery": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "order_ref",
+        "lot",
+        "bags",
+        "kg",
+        "price_per_kg",
+        "total",
+        "currency",
+        "delivery"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

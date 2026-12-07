@@ -1,0 +1,64 @@
+method: new_beans
+purpose: >-
+  Bring a newly delivered lot of coffee onto the bar: establish when it is ready and how to start on it, dial it in to
+  a recipe the head barista signs off, and set its menu price and the next order.
+guidance: >-
+  The expert treats a new lot as a set of facts to establish before any taste is trusted: what the lot is, when it was
+  roasted, how long it must rest, and what its roaster recommends. A shot is judged by its numbers against the house
+  standard, then corrected one variable at a time. Only the head barista can say a recipe tastes right, because only a
+  person can taste it; the café owner alone sets a price and commits the café's money.
+roles:
+  head_barista: runs the bar, pulls and tastes the shots, decides the recipe and when it goes on, and confirms the lot's assessment and the recipe
+  cafe_owner: decides the menu price, approves every order to the roaster, and confirms the menu and the order
+integrations:
+  roaster: {system: roaster, read: [batch, prices, schedule], act: [order], approve: cafe_owner}
+  cafe: {system: cafe, read: [sales, stock, menu, dial_ins]}
+stages:
+  assess:
+    goal: Establish what the lot is, when it is ready to use, and how to start dialling it in.
+    confirm: head_barista
+    integrations: [roaster, cafe]
+    establish:
+      lot: {fact: the lot that was delivered, item_of: roaster}
+      roasted: {fact: the date the lot was roasted, type: date}
+      rest: {fact: how long the lot must rest after roasting before it is used}
+      recommended: {fact: the recipe the roaster recommends for the lot}
+      ready_from: {judgement: the first day the lot can go on the bar, type: date}
+      start_grind: {judgement: the grind setting to start dialling in from}
+  dial_in:
+    after: [assess]
+    goal: Establish, shot by shot, how the lot extracts, and the recipe the head barista signs off.
+    confirm: head_barista
+    integrations: [cafe]
+    establish:
+      shots:
+        fact: the shots pulled while dialling in
+        record:
+          dose: {fact: the shot's dose in grams, type: number}
+          yield: {fact: the shot's yield in grams, type: number}
+          time: {fact: the shot's time in seconds, type: number}
+          tds: {fact: the shot's measured TDS in percent, type: number}
+          extraction: {judgement: "the shot's extraction yield in percent, against the house band", type: number}
+      diagnosis: {judgement: what the shots say about the extraction}
+      correction: {judgement: "the change to make for the next shot, or none"}
+      recipe: {decision: the recipe the lot goes on the bar with, by: head_barista}
+      live_from: {decision: the day the recipe goes on the bar, by: head_barista, type: date}
+  menu_and_order:
+    after: [dial_in]
+    goal: Establish the lot's price on the menu and the order that keeps the bar supplied.
+    confirm: cafe_owner
+    integrations: [cafe, roaster]
+    establish:
+      weekly_drinks: {judgement: the espresso drinks the bar sells in a week, type: number}
+      stock: {fact: the coffee in stock in kilograms, type: number}
+      price_per_kg: {fact: the roaster's price per kilogram for the lot, type: number}
+      delivery: {judgement: "the date of the next delivery the roaster can make, by its order cut-off", type: date}
+      order_size: {judgement: the quantity to order in kilograms, type: number}
+      cost_per_drink: {judgement: the coffee cost of one drink on the recipe, type: number}
+      menu_price: {decision: the lot's price per drink on the menu, by: cafe_owner, type: number}
+      order_ref: {fact: the roaster's reference for the order placed}
+deliver:
+  card: >-
+    For the bar: the lot, its recipe and the day it goes on, and its price on the menu.
+  order: >-
+    For the café owner: what was ordered from the roaster, at what price, for which delivery, and why that quantity.

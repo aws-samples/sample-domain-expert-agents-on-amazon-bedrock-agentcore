@@ -1,0 +1,98 @@
+# An evaluation batch on the dev pack's development set (docs/evaluation/running-a-batch.md). Manual only: it calls the
+# models on Amazon Bedrock and is billed for every call; the batch's caps bound it. Never a held-out set: the set is
+# fixed below, and held-out sets, their registers and their calibration sets are sealed outside every repository.
+#
+# The batch takes the development set's published register and calibration set from the pack
+# (eval/packs/synthetic/scoring/development/), and by default reuses the published calibration of record, so it makes
+# no calibration call; `calibration: in-batch` calibrates afresh. It runs with --report-dont-block: every judge is used,
+# and each shortfall is reported beside the numbers it touches. It passes the pack's price table (prices.yaml), so each
+# call's cost is computed and a run's cost cap trips.
+#
+# What it needs, none of it created here (a fork that sets none of it simply never runs it):
+# - an IAM role reached through GitHub OIDC (the id-token permission below), its ARN the repository variable
+#   EVALUATION_ROLE_ARN. Its trust policy names this repository, the main branch and the evaluation environment (sub),
+#   and sts.amazonaws.com (aud). It may call bedrock:InvokeModel on the agent's, the simulator's and the judge's
+#   inference profiles and their models, and nothing else;
+# - the model ids, as repository variables EVALUATION_AGENT_MODEL, EVALUATION_SIMULATOR_MODEL and
+#   EVALUATION_JUDGE_MODEL.
+# The batch's folder stays on the runner: it is not uploaded, since this repository's artifacts may be public.
+name: evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "The models' region"
+        required: true
+      runs:
+        description: "Runs per task (the batch's --n)"
+        required: true
+        default: "1"
+      calibration:
+        description: "record: reuse the published calibration of record; in-batch: calibrate afresh"
+        required: true
+        default: record
+        type: choice
+        options: [record, in-batch]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  batch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    environment: evaluation
+    env:
+      REGION: ${{ inputs.region }}
+      RUNS: ${{ inputs.runs }}
+      PACK: eval/packs/synthetic
+      SET: eval/packs/synthetic/sets/development
+      CALIBRATION: ${{ inputs.calibration }}
+      AGENT_MODEL: ${{ vars.EVALUATION_AGENT_MODEL }}
+      SIMULATOR_MODEL: ${{ vars.EVALUATION_SIMULATOR_MODEL }}
+      JUDGE_MODEL: ${{ vars.EVALUATION_JUDGE_MODEL }}
+      ROLE_ARN: ${{ vars.EVALUATION_ROLE_ARN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The development set, and nothing else
+        run: |
+          set -euo pipefail
+          [[ "$RUNS" =~ ^[1-9][0-9]?$ ]] || { echo "runs is 1-99, not $RUNS"; exit 1; }
+          [[ -d "$SET" ]] || { echo "no development set at $SET: it ships with the pack (its README)"; exit 1; }
+          for name in AGENT_MODEL SIMULATOR_MODEL JUDGE_MODEL ROLE_ARN; do
+            [[ -n "${!name}" ]] || { echo "the repository variable for $name is not set"; exit 1; }
+          done
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - name: Install the locked dependencies
+        run: uv sync --locked --extra bedrock
+      # The batch takes a named profile: one that assumes the role with this job's OIDC token, which botocore does on
+      # its own (AssumeRoleWithWebIdentity). The token lives on the runner for the job alone.
+      - name: A profile for the role
+        run: |
+          set -euo pipefail
+          curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" \
+            | python3 -c 'import json, sys; print(json.load(sys.stdin)["value"])' > "$RUNNER_TEMP/oidc-token"
+          printf '[profile evaluation]\nrole_arn = %s\nweb_identity_token_file = %s\nrole_session_name = %s\n' \
+            "$ROLE_ARN" "$RUNNER_TEMP/oidc-token" workflow-kernel-evaluation > "$RUNNER_TEMP/aws-config"
+          echo "AWS_CONFIG_FILE=$RUNNER_TEMP/aws-config" >> "$GITHUB_ENV"
+      - name: The batch
+        run: |
+          set -euo pipefail
+          published="$PACK/scoring/development/calibration"
+          reuse=()
+          if [[ "$CALIBRATION" == record ]]; then
+            reuse=(--calibration-of-record "$published/record" --record-items "$published/items.jsonl")
+          fi
+          uv run workflow-kernel-eval batch --pack "$PACK" --set "$SET" --n "$RUNS" --out "$RUNNER_TEMP/batch" \
+            "${reuse[@]}" --report-dont-block --prices "$PACK/prices.yaml" --profile evaluation --region "$REGION" \
+            --agent-model "$AGENT_MODEL" --simulator-model "$SIMULATOR_MODEL" --judge-model "$JUDGE_MODEL"

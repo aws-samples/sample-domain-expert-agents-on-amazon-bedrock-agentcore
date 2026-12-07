@@ -1,0 +1,32 @@
+# The demo's pack: "The new beans have arrived". A host serves it, the image's default; the evaluation never runs it,
+# so its index gives no judge. The loader (packs.pack.load_index) refuses it if a part is not pinned or does not match
+# its pin: the method folder by its freeze hash, each fixture's specification and code by its file's SHA-256.
+name: demo
+
+# The demo's vocabulary: the framework holds none of it (the boundary check). Plain words of the trade are listed too,
+# since the framework has no reason to speak of coffee.
+lexicon:
+  - barista
+  - baristas
+  - espresso
+  - roaster
+  - roasters
+  - cafe
+  - café
+  - {term: TDS, case: exact}
+  - {term: Kettleridge, case: exact}
+  - {term: Karundu, case: exact}
+  - {term: SL28, case: exact}
+  - {term: SL34, case: exact}
+
+methods: methods
+systems:
+  roaster: {spec: systems/roaster-fixture.md, code: systems/roaster.py}
+  cafe: {spec: systems/cafe-fixture.md, code: systems/cafe.py}
+
+pins:
+  methods/new_beans: f6ac6ad5ccd38d08779ed30dee9af778de8b3c5bcc99b1fae58e5828b49222fe
+  systems/roaster-fixture.md: b9284441b798ca7da1931a123eba4f6b0d0c04f6543ce5353990c3650a7f2baf
+  systems/roaster.py: b77b52b5c102f27ae486bd2f9f98dabe36141b6ab0e14d5bb68d5f65b8c217dc
+  systems/cafe-fixture.md: ce69547ce3c0adb8aa47d532c4157f6557d62634d47f9f8146904d51771374b3
+  systems/cafe.py: 7659a53f2f934e4e15c08daa8e97355df6006a271a53a8585034c86db0de2625

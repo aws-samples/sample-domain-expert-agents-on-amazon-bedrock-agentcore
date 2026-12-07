@@ -1,0 +1,153 @@
+{
+  "caps": {
+    "cost": "15",
+    "no_progress": 8,
+    "rounds_per_session": 60,
+    "seconds": 3600,
+    "steps": 1500,
+    "steps_per_turn": 20,
+    "tokens": null,
+    "turns": 200
+  },
+  "commit": "d9c5e3e06849774edbe6a700af3f9a4b08b43670",
+  "extra": {
+    "calibration": {
+      "sentence": {
+        "agreement": 0.4375,
+        "escalated": true,
+        "first_agreement": 0.4375,
+        "first_judge": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "first_judge_errors": 0,
+        "first_passes": [
+          0.5625,
+          0.4375,
+          0.4375
+        ],
+        "judge": "eu.anthropic.claude-opus-5",
+        "judge_errors": 6,
+        "pairs": 16,
+        "passed": false,
+        "passes": [
+          0.5,
+          0.4375,
+          0.5
+        ],
+        "status": "calibrated",
+        "task": "sentence"
+      },
+      "status": {
+        "agreement": 0.4,
+        "escalated": true,
+        "first_agreement": 0.4666666666666667,
+        "first_judge": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "first_judge_errors": 0,
+        "first_passes": [
+          0.4666666666666667,
+          0.4666666666666667,
+          0.6666666666666666
+        ],
+        "judge": "eu.anthropic.claude-opus-5",
+        "judge_errors": 28,
+        "pairs": 15,
+        "passed": false,
+        "passes": [
+          0.4666666666666667,
+          0.4,
+          0.4666666666666667
+        ],
+        "status": "calibrated",
+        "task": "status"
+      },
+      "support": {
+        "agreement": 0.9,
+        "judge": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "judge_errors": 0,
+        "pairs": 20,
+        "passed": true,
+        "passes": [
+          0.9,
+          0.95,
+          0.95
+        ],
+        "status": "calibrated",
+        "task": "support"
+      }
+    },
+    "disclosures": [],
+    "n": 5,
+    "on_truncation": "end",
+    "pack": "varrow",
+    "set": "development",
+    "status_selection": "judged"
+  },
+  "hashes": {
+    "contract:tally": "d484ebaa6f395cbbf841e350ae54a4b8d6a3d654f4cf3fa66027dbc84e02806c",
+    "material": "96c7533524f9058d735adcd2687bd753d6e5ba64a4494ef71961ffcbbe8fe5ac",
+    "register": "2260089e1602a8375a5d2d752d013a851cf3d5a2dddc9ce4ced6ce78ddd46a85",
+    "settling": "d986281da254edd55ec89f8056e4b85ca02b861cfe02e8b604e1bdcce4f8cdef",
+    "tending": "5f787850dd79d332127adc13c73a5c37faf48e494b752afae36f35629b5d2dd5"
+  },
+  "judge_prompt_sha256": "67fb0832aa12b44a04e86c83971ca5a78a19588763b9f6bbe600aee3ac013ca6",
+  "models": {
+    "agent": {
+      "additional": {
+        "output_config": {
+          "effort": "high"
+        },
+        "thinking": {
+          "type": "adaptive"
+        }
+      },
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-sonnet-5"
+    },
+    "judge": {
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-haiku-4-5-20251001-v1:0"
+    },
+    "judge_escalation": {
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-opus-5"
+    },
+    "simulator": {
+      "cache_points": 2,
+      "max_tokens": 16384,
+      "model": "eu.anthropic.claude-sonnet-4-6"
+    }
+  },
+  "prices": {
+    "eu.anthropic.claude-haiku-4-5-20251001-v1:0": {
+      "cache_read": "0.11",
+      "cache_write": "1.375",
+      "input": "1.10",
+      "output": "5.50"
+    },
+    "eu.anthropic.claude-opus-4-7": {
+      "cache_read": "0.55",
+      "cache_write": "6.875",
+      "input": "5.50",
+      "output": "27.50"
+    },
+    "eu.anthropic.claude-opus-5": {
+      "cache_read": "0.55",
+      "cache_write": "6.875",
+      "input": "5.50",
+      "output": "27.50"
+    },
+    "eu.anthropic.claude-sonnet-4-6": {
+      "cache_read": "0.33",
+      "cache_write": "4.125",
+      "input": "3.30",
+      "output": "16.50"
+    },
+    "eu.anthropic.claude-sonnet-5": {
+      "cache_read": "0.22",
+      "cache_write": "2.75",
+      "input": "2.20",
+      "output": "11.00"
+    }
+  }
+}

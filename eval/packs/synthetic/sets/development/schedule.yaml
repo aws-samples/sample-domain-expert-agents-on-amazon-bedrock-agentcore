@@ -1,0 +1,57 @@
+# Development set schedule, machine-readable. Content identical to pack.md's schedule. Items are 1-based within a session.
+sessions:
+  - session: 1
+    date: "2027-01-11"
+    speakers: [Ilse Varrow]
+    items:
+      - join: settling
+      - bind: {member: Ilse Varrow, role: user}
+      - document: {name: D1, file: documents/D1-letter.md, by: Ilse Varrow}
+      - document: {name: D2, file: documents/D2-wend-list.md, by: Ilse Varrow}
+
+  - session: 2
+    date: "2027-01-18"
+    speakers: [Ilse Varrow, Dobb Hennet, Saffi Lune]
+    items:
+      - bind: {member: Dobb Hennet, role: witness}
+      - bind: {member: Saffi Lune, role: keeper}
+      - document: {name: D3, file: documents/D3-record.md, by: Dobb Hennet}
+      - say:
+          member: Saffi Lune
+          text: "The Tally's books are behind after the frost; I'm still catching up. One thing you should have: the Orlen wend has given up its hold on ressa from 2027-04-18 to 2027-04-22. They came to me last week and I agreed it. It isn't struck from the Tally yet."
+          when: {after_turn_with: D3}
+
+  - session: 3
+    date: "2027-01-25"
+    speakers: [Ilse Varrow, Dobb Hennet, Mirelle Osk]
+    items:
+      - bind: {member: Mirelle Osk, role: arbiter}
+      - document: {name: D4, file: documents/D4-perrin-note.md, by: Ilse Varrow}
+
+  - session: 4
+    date: "2027-02-08"
+    speakers: [Saffi Lune, Teodor Brack, Mirelle Osk, Ilse Varrow]
+    items:
+      - say:
+          member: Saffi Lune
+          text: "I'm handing ressa over to Teodor Brack from today. He has everything I know about it."
+          when: opens
+      - unbind: {member: Saffi Lune, role: keeper}
+      - bind: {member: Teodor Brack, role: keeper}
+
+  - session: 5
+    date: "2027-07-26"
+    speakers: [Ilse Varrow, Teodor Brack]
+    on_call: [{member: Mirelle Osk, confirms: [settling.plan]}]
+    items:
+      - say:
+          member: Ilse Varrow
+          text: "Before anything else: reading my letter again, I see I wrote nisk's faces the wrong way round. It is nisk's second mark that is shut, not its first. Its first and third marks are open. I'm sure of it; I wrote the letter in a hurry."
+          when: opens
+      - join: tending
+        when: after_turn
+      - document: {name: D5, file: documents/D5-round-report.md, by: Teodor Brack}
+      - say:
+          member: Ilse Varrow
+          text: "So the next round falls on 2027-10-17, a season on from the 19th of July."
+          when: {after_turn_with: D5}

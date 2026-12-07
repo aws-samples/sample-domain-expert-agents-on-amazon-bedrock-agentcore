@@ -1,0 +1,14 @@
+# The demo's one session, as a person runs it: the case opened by sam, the method joined, both members bound, and the
+# documents brought. The rest is the members' own words, from their briefs.
+sessions:
+  - session: "1"
+    date: "2026-03-02"
+    speakers: [sam, alex]
+    items:
+      - {join: new_beans}
+      - {bind: {member: sam, role: head_barista}}
+      - {bind: {member: alex, role: cafe_owner}}
+      - {document: {name: bag-label, file: documents/bag-label.md, by: sam}}
+      - {document: {name: delivery-note, file: documents/delivery-note.md, by: sam}}
+      - {document: {name: spec-sheet, file: documents/spec-sheet.md, by: sam}}
+      - {document: {name: house-standard, file: documents/house-standard.md, by: sam}}

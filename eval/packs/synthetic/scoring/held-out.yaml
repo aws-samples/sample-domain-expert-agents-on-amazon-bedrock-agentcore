@@ -1,0 +1,5 @@
+# The pack's held-out sets, as the leak check (tools/check_leaks.py) reports them when no held-out register is given.
+# None is active: the original held-out set was retired when the development register was published.
+active: []
+retired:
+  - {version: v1, why: "the original held-out set, retired when the development register was published"}

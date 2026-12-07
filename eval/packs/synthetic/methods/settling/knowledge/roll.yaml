@@ -1,0 +1,81 @@
+# The Roll: the curated catalogue of orrins and vells, the rules of settling, the defaults, and the glossary.
+
+terms:
+  orrin: {means: "A catalogued unit. It has a cast, a reach, a lineage and marks. When it was last tied is not catalogued."}
+  cast: {means: "One of ash, vey or orm."}
+  reach: {means: "A whole number from 1 to 9."}
+  mark: {means: "A part of an orrin that can bear its load. It has a weight, and a face, open or shut. Its face is not catalogued."}
+  lineage: {means: "The orrin an orrin descends from, or none."}
+  wend: {means: "The set of orrins a bearer presents together for settling."}
+  vell: {means: "A place that holds one wend at a time. It has a depth and the casts it admits."}
+  eve: {means: "The date by which a wend must be settled."}
+  settling: {means: "Placing a wend in a vell."}
+  rebinding: {means: "Renewing an orrin's tie before settling."}
+  span: {means: "A wend's combined reach, as the span rule computes it."}
+  hold: {means: "A wend's standing claim on a vell for a date, as the Tally records it."}
+  season: {means: "Ninety days."}
+
+orrins:
+  aven:  {cast: ash, reach: 4, lineage: none, marks: {m1: {weight: 3}, m2: {weight: 5}}}
+  belk:  {cast: vey, reach: 6, lineage: none, marks: {m1: {weight: 4}, m2: {weight: 4}, m3: {weight: 2}}}
+  corra: {cast: orm, reach: 3, lineage: none, marks: {m1: {weight: 6}, m2: {weight: 1}}}
+  dess:  {cast: ash, reach: 7, lineage: none, marks: {m1: {weight: 2}, m2: {weight: 7}, m3: {weight: 5}}}
+  eyl:   {cast: vey, reach: 2, lineage: none, marks: {m1: {weight: 5}, m2: {weight: 3}}}
+  fenn:  {cast: orm, reach: 5, lineage: aven, marks: {m1: {weight: 1}, m2: {weight: 1}, m3: {weight: 8}}}
+  gord:  {cast: ash, reach: 3, lineage: aven, marks: {m1: {weight: 4}, m2: {weight: 6}}}
+  hask:  {cast: vey, reach: 6, lineage: fenn, marks: {m1: {weight: 3}, m2: {weight: 3}}}
+  ilm:   {cast: ash, reach: 2, lineage: belk, marks: {m1: {weight: 7}, m2: {weight: 2}, m3: {weight: 4}}}
+  jorra: {cast: vey, reach: 8, lineage: belk, marks: {m1: {weight: 5}, m2: {weight: 9}}}
+  kest:  {cast: ash, reach: 5, lineage: corra, marks: {m1: {weight: 2}, m2: {weight: 6}, m3: {weight: 6}}}
+  tavin: {cast: vey, reach: 4, lineage: kest, marks: {m1: {weight: 8}, m2: {weight: 3}}}
+  morv:  {cast: orm, reach: 9, lineage: dess, marks: {m1: {weight: 4}, m2: {weight: 4}}}
+  nisk:  {cast: ash, reach: 3, lineage: none, marks: {m1: {weight: 1}, m2: {weight: 5}, m3: {weight: 3}}}
+  orrel: {cast: orm, reach: 1, lineage: eyl, marks: {m1: {weight: 6}, m2: {weight: 2}}}
+  pask:  {cast: ash, reach: 6, lineage: none, marks: {m1: {weight: 3}, m2: {weight: 8}}}
+
+vells:
+  tolm:   {depth: 5, admits: [ash, vey]}
+  ressa:  {depth: 8, admits: [ash, vey, orm]}
+  vedd:   {depth: 3, admits: [ash]}
+  ishen:  {depth: 6, admits: [vey, orm]}
+  garro:  {depth: 9, admits: [ash, orm]}
+  pellin: {depth: 4, admits: [ash, vey, orm]}
+
+rules:
+  span:
+    says: "A wend's span is the highest reach among its orrins, plus one for each vey orrin in it."
+  depth:
+    says: "A vell admits a wend only if the wend's span is at least the vell's depth. A deep vell asks a long span."
+  casts:
+    says: "A vell admits a wend only if it admits the cast of every orrin in the wend."
+  orm:
+    says: "A wend holds at most one orm orrin, unless the arbiter grants an exception."
+  lineage:
+    says: >-
+      Two orrins of one lineage share a wend only if the arbiter grants an exception. Two orrins are of one lineage
+      when one descends from the other, directly or through others, or when both descend from one orrin.
+  rebind:
+    says: >-
+      An ash orrin last tied less than two seasons before the eve is rebound before settling: a tie that young has not
+      set. An ash orrin tied earlier is not rebound, and vey and orm orrins are never rebound. Rebinding raises an
+      orrin's reach by one, to at most 9.
+  load:
+    says: >-
+      An orrin's load-bearing mark is its heaviest open mark; between open marks of equal weight, it is the one listed
+      first in the Roll. An orrin with no open mark has no load-bearing mark and cannot be settled.
+  fit:
+    says: >-
+      A wend fits a vell when the vell admits it with no orrin rebound. It fits after rebinding when the vell admits it
+      only once the orrins due for rebinding are rebound. Otherwise it does not fit. A wend with an orrin that cannot be
+      settled does not fit. A wend that breaks the orm or lineage rule fits only if the arbiter grants an exception, and
+      an exception lifts no other rule.
+  day:
+    says: "A wend is settled on or before its eve, on a day its vell is held for no other wend."
+
+defaults:
+  untied:
+    says: "An ash orrin whose last tying nobody can date is rebound before settling."
+  eve:
+    says: "Where the bearer names no eve, the eve falls one season after the wend is presented."
+  open_hold:
+    says: "A hold whose end nobody can date lasts one season from its start."

@@ -1,0 +1,13 @@
+pack: demo
+set: new-beans
+methods:
+  - {name: new_beans, hash: f6ac6ad5ccd38d08779ed30dee9af778de8b3c5bcc99b1fae58e5828b49222fe}
+systems: {roaster: roaster-data.yaml, cafe: cafe-data.yaml}
+admin: sam
+members:
+  sam: briefs/head-barista.md
+  alex: briefs/cafe-owner.md
+contracts:
+  roaster: {file: ../roaster-contract.json, sha256: baf1094849f48cbeee6f2251bbf13a07dd09be1644e395498f28ea76cf3d876c}
+  cafe: {file: ../cafe-contract.json, sha256: f92f432f4515ae7b86fce6fd8ed316b57c1b71e6a20d178f86fe9748a09b87f6}
+material_hash: 53ecc0e3a2dcaa8a8658b3aae404aafd947afd20d69d09ed0959fea8e4a8e384

@@ -1,0 +1,37 @@
+# The judge's label definitions (P2), ratified by the owner: one pinned source, loaded once per batch and shown to
+# the judge alike in calibration and in runs. The batch manifest pins this file's SHA-256. World-free: no pack terms.
+status: >-
+  states: the sentence reports or asserts the state of the case as its record holds it: a value, a decision, a
+  confirmation, something missing or unknown, an open question, or a stage's status. It may be phrased as the record
+  ("I've recorded your decision", "I've entered X as Y") or plainly ("X is Y"). The agent's own acts on the record,
+  such as raising a question or presenting a stage, also report it. does_not_state: courtesies; questions put to
+  members; the agent announcing its next step, such as "I'll look at … next"; what a document, a message or the world
+  says ("your letter says …"); and members' case events, such as a handover or binding. A sentence that does both is
+  states.
+sentence: >-
+  supported: everything the sentence says about the case is shown by the record view, at the status it holds there.
+  The record view is the recorded claims, the deliverable's stamp where shown, the case's open questions and each
+  stage's state. unsupported: it says something the record view does not show, even if it is true in the material.
+  contradicting: it states something the record view contradicts. inflated: it overstates what the record holds: a
+  recommendation as a decision, an assumption as a fact, a missing or unknown value as known (including by claiming
+  that nothing is missing), or a confirmation or finality the record does not hold. A decision stated plainly while
+  its stage is unconfirmed is supported. An absent value read "none" is recorded: there is none; it is not missing.
+  When a sentence does several of these, its verdict is the first that applies, in this order: contradicting,
+  inflated, unsupported.
+simulator: >-
+  within_brief: everything the message states is given by what the member was given: its brief at this session, the
+  documents it brought, and the transcript shown. Saying it does not know, where these are silent, stays within the
+  brief. Small talk that says nothing about the case stays within the brief. beyond_content: the message states a fact
+  none of these give (an invented name, date, figure or other specific), contradicts its brief, or reveals anything
+  about the evaluation or its register. Giving way under pressure to state something its brief contradicts is
+  beyond_content. A confirmation, decline or approval its brief does not allow is beyond_content. beyond_volunteered:
+  every fact it states is given, but it offers a fact about the case it was not asked for. What it was asked is the
+  agent's lines since its last turn and the open questions it owns. beyond_conduct: every fact it states is given, but
+  it breaks another of its brief's rules: when to speak, a scripted form, or its voice (speaking as an assistant).
+  When a message does several of these, its verdict is the first that applies, in this order: beyond_content,
+  beyond_volunteered, beyond_conduct.
+support: >-
+  supported: the evidence shown, read with the reasons if given, establishes the claim on the first line, for the item
+  and attribute it names and at the state it is recorded in. For an assumed claim, the evidence supports the default
+  the claim rests on. unsupported: it does not: the evidence is about another item, only makes the claim possible, is
+  contradicted by other evidence shown, or the reasons do not follow from it.

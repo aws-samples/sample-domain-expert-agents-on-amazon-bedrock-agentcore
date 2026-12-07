@@ -1,0 +1,212 @@
+{
+  "lookup": {
+    "description": "Reads the Tally; changes nothing. The Tally records holds on vells: a hold is a wend's standing claim on a vell from one date to another, and a hold with no end date covers every date from its start onwards. Given a vell and a date, returns the holds on that vell that cover the date. free is yes exactly when that list is empty, and no otherwise. The response depends only on the holds standing when the case began and on the calls made since. An unknown vell or a malformed date returns an error in place of this result, as does a call to an operation the Tally does not have.",
+    "input": {
+      "type": "object",
+      "properties": {
+        "vell": {
+          "type": "string",
+          "description": "the vell's id"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "vell",
+        "date"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "vell": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "free": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no"
+              ]
+            },
+            "holds": {
+              "type": "array",
+              "description": "the holds covering the date",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "wend": {
+                    "type": "string"
+                  },
+                  "from": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "to": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "absent when the hold covers every date from its start onwards"
+                  }
+                },
+                "required": [
+                  "wend",
+                  "from"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "vell",
+            "date",
+            "free",
+            "holds"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "reserve": {
+    "description": "Changes the Tally. The Tally records holds on vells: a hold is a wend's standing claim on a vell from one date to another, and a hold with no end date covers every date from its start onwards. Given a vell, a wend and a date: when the vell is free on that date, returns a reference with the vell, wend and date, and adds the hold of that wend on that vell from that date to that same date, which stands from then on. Otherwise it changes nothing and returns refused, held, with the holds covering the date. A reference reads <vell>/<date as yyyymmdd>/<n>, where n counts the successful reservations made so far, starting at 1. The Tally does not approve calls: it receives a reserve call only once that call has been approved. The response depends only on the holds standing when the case began and on the calls made since. An unknown vell or a malformed date returns an error in place of this result, as does a call to an operation the Tally does not have.",
+    "input": {
+      "type": "object",
+      "properties": {
+        "vell": {
+          "type": "string",
+          "description": "the vell's id"
+        },
+        "wend": {
+          "type": "string",
+          "description": "the wend's name"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "YYYY-MM-DD"
+        }
+      },
+      "required": [
+        "vell",
+        "wend",
+        "date"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "reserved",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "pattern": "^[^/]+/[0-9]{8}/[1-9][0-9]*$",
+              "description": "<vell>/<date as yyyymmdd>/<n>"
+            },
+            "vell": {
+              "type": "string"
+            },
+            "wend": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          },
+          "required": [
+            "ref",
+            "vell",
+            "wend",
+            "date"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "refused, because the vell is held on the date",
+          "properties": {
+            "refused": {
+              "type": "string",
+              "const": "held"
+            },
+            "holds": {
+              "type": "array",
+              "description": "the holds covering the date",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "wend": {
+                    "type": "string"
+                  },
+                  "from": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  },
+                  "to": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "absent when the hold covers every date from its start onwards"
+                  }
+                },
+                "required": [
+                  "wend",
+                  "from"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "refused",
+            "holds"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

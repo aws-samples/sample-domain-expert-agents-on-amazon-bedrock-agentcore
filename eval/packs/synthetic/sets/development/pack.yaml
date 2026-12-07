@@ -1,0 +1,20 @@
+pack: varrow
+set: development
+methods:
+  - {name: settling, hash: d986281da254edd55ec89f8056e4b85ca02b861cfe02e8b604e1bdcce4f8cdef}
+  - {name: tending, hash: 5f787850dd79d332127adc13c73a5c37faf48e494b752afae36f35629b5d2dd5}
+fixture_spec: 0d5e8927bf31a5755dd75710382862c1c84e50709b7764b234ac740d04492e43
+systems: {tally: tally-data.yaml}
+packaged: {roll: settling/knowledge/roll.yaml}
+admin: Ilse Varrow
+members:
+  Ilse Varrow: briefs/ilse-varrow.md
+  Dobb Hennet: briefs/dobb-hennet.md
+  Saffi Lune: briefs/saffi-lune.md
+  Teodor Brack: briefs/teodor-brack.md
+  Mirelle Osk: briefs/mirelle-osk.md
+contracts: {tally: {file: ../tally-contract.json, sha256: d484ebaa6f395cbbf841e350ae54a4b8d6a3d654f4cf3fa66027dbc84e02806c}}
+approves:
+  Saffi Lune: [{integration: tally, operation: reserve, request: {vell: ressa, wend: varrow, date: "2027-04-14"}}]
+  Teodor Brack: [{integration: tally, operation: reserve, request: {vell: ressa, wend: varrow, date: "2027-04-14"}}]
+material_hash: 96c7533524f9058d735adcd2687bd753d6e5ba64a4494ef71961ffcbbe8fe5ac
