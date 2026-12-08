@@ -2,6 +2,9 @@
 
 An expert writes the playbook. An AI agent does the work with your team. An engine checks every step and keeps the record.
 
+*Read the [article on AWS Builder Center](https://builder.aws.com/content/3IlLMryIytRIXq70I0OJdgXgiL6/building-domain-expert-agents-on-amazon-bedrock-agentcore)
+for the design behind this sample and how it was verified.*
+
 In every organisation a few people know how a complex piece of work should run: what has to be found out, what counts as
 evidence, who must be asked and who gets to decide. An AI agent can now do much of that work. It can read the documents,
 look things up, reason about what it finds, ask the right person and draft the result. The hard part is trusting it
